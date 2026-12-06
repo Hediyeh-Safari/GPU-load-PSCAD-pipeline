@@ -2,7 +2,16 @@
 
 **What this is:** an automated pipeline that takes real, measured GPU-cluster power data, turns it into load profiles, runs them through a PSCAD/EMTDC electromagnetic-transient model of a data center, and compares the electrical response with the usual square-wave test load.
 
+![single-line diagram](media/single_line_diagram.png)
+
 _Demo video: see `media/` (coming soon)._
+
+### Model
+**The model in PSCAD:**
+
+![PSCAD schematic](media/pscad_schematic.png)
+
+Only the load signal inside the IT load blocks was changed: the square wave was replaced by an X-Y table driven by real GPU data (details in [MODEL_CHANGES.md](MODEL_CHANGES.md)).
 
 ### Why
 Data-center EMT models are usually tested with a synthetic load (a square wave). AI/GPU loads are often described as fast and spiky. How does a *real* GPU cluster load compare, and what does the grid connection (PCC) and the UPS actually see?
