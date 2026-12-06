@@ -35,6 +35,44 @@ def read_series(path, names, step=20):
     return t, out
 
 
+def max_rate(t, v, t0, t1, window_s=0.01):
+    """Largest |change| per second between t0 and t1 (values window_s apart, filters ripple)."""
+    best, j = 0.0, 0
+    for i in range(len(t)):
+        if t[i] < t0 or t[i] > t1:
+            continue
+        j = max(j, i)
+        while j < len(t) and t[j] - t[i] < window_s:
+            j += 1
+        if j >= len(t) or t[j] >= t1:
+            break
+        best = max(best, abs(v[j] - v[i]) / (t[j] - t[i]))
+    return best
+
+
+def phase_metrics(path):
+    """Split the run into phases so start-up and the voltage dip do not hide the load effect."""
+    t, o = read_series(path, SIGNALS + ["UPS_mode"], step=1)
+    mode = o["UPS_mode"]
+    on_batt = [a for a, m in zip(t, mode) if m == m and m > 0.5]
+    b0, b1 = (min(on_batt), max(on_batt)) if on_batt else (float("nan"), float("nan"))
+    after = max(10.0, (b1 if b1 == b1 else 0) + 1.0)
+    end = t[-1]
+    m = {"battery_from_s": f"{b0:.2f}", "battery_to_s": f"{b1:.2f}", "post_dip_from_s": f"{after:.2f}"}
+    for sig in SIGNALS:
+        v = o[sig]
+        pre = [b for a, b in zip(t, v) if 2.0 <= a < (b0 if b0 == b0 else 5.0)]
+        rec = [b for a, b in zip(t, v) if (b1 if b1 == b1 else 5.0) <= a < after]
+        post = [b for a, b in zip(t, v) if a >= after]
+        m[f"{sig}_rate_pre_dip"] = f"{max_rate(t, v, 2.0, b0 if b0 == b0 else 5.0):.1f}"
+        m[f"{sig}_rate_post_dip"] = f"{max_rate(t, v, after, end):.1f}"
+        m[f"{sig}_peak_recovery"] = f"{max(rec):.2f}" if rec else ""
+        m[f"{sig}_pre_dip_mean"] = f"{sum(pre)/len(pre):.2f}" if pre else ""
+        m[f"{sig}_post_dip_min"] = f"{min(post):.2f}" if post else ""
+        m[f"{sig}_post_dip_max"] = f"{max(post):.2f}" if post else ""
+    return m
+
+
 def load_table_range(run_dir):
     p = os.path.join(run_dir, "load_table.txt")
     if not os.path.exists(p):
@@ -57,9 +95,12 @@ def main():
             if sig in s:
                 for k in ("min", "max", "final", "max_rate_per_s"):
                     row[f"{sig}_{k}"] = s[sig][k]
+        row.update(phase_metrics(os.path.join(d, "run_data.csv")))
         rows.append(row)
         series[name] = read_series(os.path.join(d, "run_data.csv"), SIGNALS)
-        print(f"  {name}: " + ", ".join(f"{sig} final {row.get(sig + '_final', '?')}" for sig in SIGNALS))
+        print(f"  {name}: battery {row['battery_from_s']}-{row['battery_to_s']} s | " + ", ".join(
+            f"{sig} final {row.get(sig + '_final', '?')}, fastest after dip {row[sig + '_rate_post_dip']}/s, "
+            f"recovery peak {row[sig + '_peak_recovery']}" for sig in SIGNALS))
 
     keys = list(rows[0].keys())
     for r in rows[1:]:

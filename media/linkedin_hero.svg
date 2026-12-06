@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" font-family="Space Grotesk, Inter, Segoe UI, Arial, sans-serif" xmlns:c2pa="http://c2pa.org/manifest">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0F1B33"/><stop offset="1" stop-color="#1C2F55"/></linearGradient>
+<linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E4E9F2"/></linearGradient>
+<linearGradient id="gu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EAF7EF"/><stop offset="1" stop-color="#C9E8D4"/></linearGradient>
+<linearGradient id="go" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE7CC"/><stop offset="1" stop-color="#F7B977"/></linearGradient>
+<linearGradient id="bus" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1F5FC4"/><stop offset="0.5" stop-color="#6EA8FF"/><stop offset="1" stop-color="#1F5FC4"/></linearGradient>
+<radialGradient id="glow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#F7A35C" stop-opacity="0.55"/><stop offset="1" stop-color="#F7A35C" stop-opacity="0"/></radialGradient>
+<filter id="sh" x="-20%" y="-20%" width="160%" height="170%"><feDropShadow dx="6" dy="10" stdDeviation="8" flood-color="#000" flood-opacity="0.45"/></filter>
+<pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0 L0 0 0 40" fill="none" stroke="#ffffff" stroke-opacity="0.04"/></pattern>
+</defs>
+<rect width="1600" height="1000" fill="url(#bg)"/><rect width="1600" height="1000" fill="url(#grid)"/>
+<text x="70" y="88" font-size="20" font-weight="700" fill="#F09A5E" letter-spacing="3">POWER SYSTEMS · EMT SIMULATION · PYTHON</text>
+<text x="70" y="142" font-size="46" font-weight="700" fill="#F7F6F2">Real GPU-cluster load in a data-center EMT model</text>
+<text x="70" y="184" font-size="22" fill="#BFD0E6">PSCAD/EMTDC model driven by measured GPU power (MIT SuperCloud), 7 load windows run automatically with Python</text>
+<g filter="url(#sh)"><polygon points="70,420 84,406 234,406 220,420" fill="#C9D3E3"/><polygon points="220,420 234,406 234,496 220,510" fill="#8F9DB5"/><rect x="70" y="420" width="150" height="90" fill="url(#g)" rx="3"/></g><text x="145.0" y="464.7" font-size="22" font-weight="700" fill="#14213D" text-anchor="middle">Grid</text><text x="145.0" y="490.7" font-size="16" fill="#4A5568" text-anchor="middle">25 kV</text>
+<text x="145" y="550" font-size="15" fill="#FF8A8A" text-anchor="middle">voltage dip at 5.26 s</text>
+<polyline points="234,465 290,465" fill="none" stroke="#5B6B82" stroke-width="4" stroke-linejoin="round" />
+<g filter="url(#sh)"><polygon points="290,420 304,406 454,406 440,420" fill="#C9D3E3"/><polygon points="440,420 454,406 454,496 440,510" fill="#8F9DB5"/><rect x="290" y="420" width="150" height="90" fill="url(#g)" rx="3"/></g><text x="365.0" y="464.0" font-size="20" font-weight="700" fill="#14213D" text-anchor="middle">Transformer</text><text x="365.0" y="490.0" font-size="16" fill="#4A5568" text-anchor="middle">25 kV / 480 V</text>
+<polyline points="454,465 520,465" fill="none" stroke="#5B6B82" stroke-width="4" stroke-linejoin="round" />
+<g filter="url(#sh)"><rect x="520" y="260" width="22" height="560" rx="11" fill="url(#bus)"/></g>
+<text x="531" y="850" font-size="16" fill="#9DC0FF" text-anchor="middle">480 V bus</text>
+<polyline points="542,345 600,345" fill="none" stroke="#5B6B82" stroke-width="4" stroke-linejoin="round" />
+<rect x="590" y="262" width="470" height="200" rx="14" fill="#ffffff" fill-opacity="0.05" stroke="#7FD19B" stroke-opacity="0.5" stroke-dasharray="6 6"/>
+<text x="610" y="290" font-size="17" font-weight="700" fill="#9FE3B5">UPS (double conversion)</text>
+<g filter="url(#sh)"><polygon points="610,310 624,296 754,296 740,310" fill="#B5DEC3"/><polygon points="740,310 754,296 754,376 740,390" fill="#7FB592"/><rect x="610" y="310" width="130" height="80" fill="url(#gu)" rx="3"/></g><text x="675.0" y="348.65" font-size="19" font-weight="700" fill="#14213D" text-anchor="middle">Rectifier</text><text x="675.0" y="374.65" font-size="16" fill="#4A5568" text-anchor="middle">AC → 800 V DC</text>
+<g filter="url(#sh)"><polygon points="900,310 914,296 1044,296 1030,310" fill="#B5DEC3"/><polygon points="1030,310 1044,296 1044,376 1030,390" fill="#7FB592"/><rect x="900" y="310" width="130" height="80" fill="url(#gu)" rx="3"/></g><text x="965.0" y="348.65" font-size="19" font-weight="700" fill="#14213D" text-anchor="middle">Inverter</text><text x="965.0" y="374.65" font-size="16" fill="#4A5568" text-anchor="middle">DC → 480 V AC</text>
+<polyline points="754,350 900,350" fill="none" stroke="#5B6B82" stroke-width="4" stroke-linejoin="round" />
+<g filter="url(#sh)"><polygon points="760,395 774,381 884,381 870,395" fill="#B5DEC3"/><polygon points="870,395 884,381 884,433 870,447" fill="#7FB592"/><rect x="760" y="395" width="110" height="52" fill="url(#gu)" rx="3"/></g><text x="815.0" y="426.95" font-size="17" font-weight="700" fill="#14213D" text-anchor="middle">Battery</text>
+<polyline points="815,395 815,352" fill="none" stroke="#5B6B82" stroke-width="3" stroke-linejoin="round" />
+<polyline points="1044,350 1090,350" fill="none" stroke="#5B6B82" stroke-width="4" stroke-linejoin="round" />
+<polyline points="1090,350 1090,296 1110,296" fill="none" stroke="#5B6B82" stroke-width="3" stroke-linejoin="round" />
+<g filter="url(#sh)"><polygon points="1110,268 1124,254 1234,254 1220,268" fill="#C9D3E3"/><polygon points="1220,268 1234,254 1234,310 1220,324" fill="#8F9DB5"/><rect x="1110" y="268" width="110" height="56" fill="url(#g)" rx="3"/></g><text x="1165.0" y="301.95" font-size="17" font-weight="700" fill="#14213D" text-anchor="middle">PFC</text>
+<polyline points="1234,296 1260,296" fill="none" stroke="#5B6B82" stroke-width="3" stroke-linejoin="round" />
+<g filter="url(#sh)"><polygon points="1260,268 1274,254 1364,254 1350,268" fill="#C9D3E3"/><polygon points="1350,268 1364,254 1364,310 1350,324" fill="#8F9DB5"/><rect x="1260" y="268" width="90" height="56" fill="url(#g)" rx="3"/></g><text x="1305.0" y="301.95" font-size="17" font-weight="700" fill="#14213D" text-anchor="middle">Buck</text>
+<polyline points="1364,296 1395,296" fill="none" stroke="#5B6B82" stroke-width="3" stroke-linejoin="round" />
+<polyline points="1090,350 1090,368 1110,368" fill="none" stroke="#5B6B82" stroke-width="3" stroke-linejoin="round" />
+<g filter="url(#sh)"><polygon points="1110,340 1124,326 1234,326 1220,340" fill="#C9D3E3"/><polygon points="1220,340 1234,326 1234,382 1220,396" fill="#8F9DB5"/><rect x="1110" y="340" width="110" height="56" fill="url(#g)" rx="3"/></g><text x="1165.0" y="373.95" font-size="17" font-weight="700" fill="#14213D" text-anchor="middle">PFC</text>
+<polyline points="1234,368 1260,368" fill="none" stroke="#5B6B82" stroke-width="3" stroke-linejoin="round" />
+<g filter="url(#sh)"><polygon points="1260,340 1274,326 1364,326 1350,340" fill="#C9D3E3"/><polygon points="1350,340 1364,326 1364,382 1350,396" fill="#8F9DB5"/><rect x="1260" y="340" width="90" height="56" fill="url(#g)" rx="3"/></g><text x="1305.0" y="373.95" font-size="17" font-weight="700" fill="#14213D" text-anchor="middle">Buck</text>
+<polyline points="1364,368 1395,368" fill="none" stroke="#5B6B82" stroke-width="3" stroke-linejoin="round" />
+<polyline points="1090,350 1090,440 1110,440" fill="none" stroke="#5B6B82" stroke-width="3" stroke-linejoin="round" />
+<g filter="url(#sh)"><polygon points="1110,412 1124,398 1234,398 1220,412" fill="#C9D3E3"/><polygon points="1220,412 1234,398 1234,454 1220,468" fill="#8F9DB5"/><rect x="1110" y="412" width="110" height="56" fill="url(#g)" rx="3"/></g><text x="1165.0" y="445.95" font-size="17" font-weight="700" fill="#14213D" text-anchor="middle">PFC</text>
+<polyline points="1234,440 1260,440" fill="none" stroke="#5B6B82" stroke-width="3" stroke-linejoin="round" />
+<g filter="url(#sh)"><polygon points="1260,412 1274,398 1364,398 1350,412" fill="#C9D3E3"/><polygon points="1350,412 1364,398 1364,454 1350,468" fill="#8F9DB5"/><rect x="1260" y="412" width="90" height="56" fill="url(#g)" rx="3"/></g><text x="1305.0" y="445.95" font-size="17" font-weight="700" fill="#14213D" text-anchor="middle">Buck</text>
+<polyline points="1364,440 1395,440" fill="none" stroke="#5B6B82" stroke-width="3" stroke-linejoin="round" />
+<text x="1230" y="490" font-size="15" fill="#BFD0E6" text-anchor="middle">PSU per phase: 800 V DC → 48 V</text>
+<ellipse cx="1470" cy="372" rx="150" ry="170" fill="url(#glow)"/>
+<g filter="url(#sh)"><polygon points="1395,250 1409,236 1559,236 1545,250" fill="#F7C38E"/><polygon points="1545,250 1559,236 1559,476 1545,490" fill="#D9894A"/><rect x="1395" y="250" width="150" height="240" fill="url(#go)" rx="3"/></g><text x="1470.0" y="377.0" font-size="20" font-weight="700" fill="#14213D" text-anchor="middle"></text>
+<rect x="1410" y="268" width="120" height="26" rx="4" fill="#14213D" fill-opacity="0.85"/>
+<circle cx="1422" cy="281" r="2.6" fill="#7CFFB0"/>
+<circle cx="1431" cy="281" r="2.6" fill="#7CFFB0"/>
+<circle cx="1440" cy="281" r="2.6" fill="#7CFFB0"/>
+<circle cx="1449" cy="281" r="2.6" fill="#7CFFB0"/>
+<circle cx="1458" cy="281" r="2.6" fill="#7CFFB0"/>
+<rect x="1475" y="277" width="46" height="8" rx="2" fill="#F09A5E"/>
+<rect x="1410" y="304" width="120" height="26" rx="4" fill="#14213D" fill-opacity="0.85"/>
+<circle cx="1422" cy="317" r="2.6" fill="#7CFFB0"/>
+<circle cx="1431" cy="317" r="2.6" fill="#7CFFB0"/>
+<circle cx="1440" cy="317" r="2.6" fill="#7CFFB0"/>
+<circle cx="1449" cy="317" r="2.6" fill="#7CFFB0"/>
+<circle cx="1458" cy="317" r="2.6" fill="#7CFFB0"/>
+<rect x="1475" y="313" width="46" height="8" rx="2" fill="#F09A5E"/>
+<rect x="1410" y="340" width="120" height="26" rx="4" fill="#14213D" fill-opacity="0.85"/>
+<circle cx="1422" cy="353" r="2.6" fill="#7CFFB0"/>
+<circle cx="1431" cy="353" r="2.6" fill="#7CFFB0"/>
+<circle cx="1440" cy="353" r="2.6" fill="#7CFFB0"/>
+<circle cx="1449" cy="353" r="2.6" fill="#7CFFB0"/>
+<circle cx="1458" cy="353" r="2.6" fill="#7CFFB0"/>
+<rect x="1475" y="349" width="46" height="8" rx="2" fill="#F09A5E"/>
+<rect x="1410" y="376" width="120" height="26" rx="4" fill="#14213D" fill-opacity="0.85"/>
+<circle cx="1422" cy="389" r="2.6" fill="#7CFFB0"/>
+<circle cx="1431" cy="389" r="2.6" fill="#7CFFB0"/>
+<circle cx="1440" cy="389" r="2.6" fill="#7CFFB0"/>
+<circle cx="1449" cy="389" r="2.6" fill="#7CFFB0"/>
+<circle cx="1458" cy="389" r="2.6" fill="#7CFFB0"/>
+<rect x="1475" y="385" width="46" height="8" rx="2" fill="#F09A5E"/>
+<rect x="1410" y="412" width="120" height="26" rx="4" fill="#14213D" fill-opacity="0.85"/>
+<circle cx="1422" cy="425" r="2.6" fill="#7CFFB0"/>
+<circle cx="1431" cy="425" r="2.6" fill="#7CFFB0"/>
+<circle cx="1440" cy="425" r="2.6" fill="#7CFFB0"/>
+<circle cx="1449" cy="425" r="2.6" fill="#7CFFB0"/>
+<circle cx="1458" cy="425" r="2.6" fill="#7CFFB0"/>
+<rect x="1475" y="421" width="46" height="8" rx="2" fill="#F09A5E"/>
+<rect x="1410" y="448" width="120" height="26" rx="4" fill="#14213D" fill-opacity="0.85"/>
+<circle cx="1422" cy="461" r="2.6" fill="#7CFFB0"/>
+<circle cx="1431" cy="461" r="2.6" fill="#7CFFB0"/>
+<circle cx="1440" cy="461" r="2.6" fill="#7CFFB0"/>
+<circle cx="1449" cy="461" r="2.6" fill="#7CFFB0"/>
+<circle cx="1458" cy="461" r="2.6" fill="#7CFFB0"/>
+<rect x="1475" y="457" width="46" height="8" rx="2" fill="#F09A5E"/>
+<text x="1470" y="522" font-size="20" font-weight="700" fill="#F7F6F2" text-anchor="middle">GPU servers ×3</text>
+<text x="1470" y="546" font-size="15" fill="#F09A5E" text-anchor="middle">real MIT SuperCloud load</text>
+<polyline points="542,640 610,640" fill="none" stroke="#5B6B82" stroke-width="4" stroke-linejoin="round" />
+<g filter="url(#sh)"><polygon points="610,600 624,586 764,586 750,600" fill="#C9D3E3"/><polygon points="750,600 764,586 764,666 750,680" fill="#8F9DB5"/><rect x="610" y="600" width="140" height="80" fill="url(#g)" rx="3"/></g><text x="680.0" y="639.0" font-size="20" font-weight="700" fill="#14213D" text-anchor="middle">VFD</text><text x="680.0" y="665.0" font-size="16" fill="#4A5568" text-anchor="middle">→ 320 V</text>
+<polyline points="764,640 830,640" fill="none" stroke="#5B6B82" stroke-width="4" stroke-linejoin="round" />
+<g filter="url(#sh)"><circle cx="875" cy="640" r="42" fill="url(#g)"/><circle cx="875" cy="640" r="42" fill="none" stroke="#8F9DB5" stroke-width="3"/></g><text x="875" y="648" font-size="22" font-weight="700" fill="#14213D" text-anchor="middle">M</text>
+<text x="875" y="712" font-size="17" fill="#BFD0E6" text-anchor="middle">Cooling</text>
+<polyline points="542,770 610,770" fill="none" stroke="#5B6B82" stroke-width="4" stroke-linejoin="round" />
+<g filter="url(#sh)"><polygon points="610,735 624,721 764,721 750,735" fill="#C9D3E3"/><polygon points="750,735 764,721 764,791 750,805" fill="#8F9DB5"/><rect x="610" y="735" width="140" height="70" fill="url(#g)" rx="3"/></g><text x="680.0" y="768.65" font-size="19" font-weight="700" fill="#14213D" text-anchor="middle">Lighting</text><text x="680.0" y="794.65" font-size="16" fill="#4A5568" text-anchor="middle">P + jQ</text>
+<g><circle cx="255" cy="440" r="15" fill="#14213D" stroke="#F09A5E" stroke-width="2"/><text x="255" y="445" font-size="11" font-weight="700" fill="#F09A5E" text-anchor="middle">PCC</text></g>
+<g><circle cx="565" cy="325" r="15" fill="#14213D" stroke="#F09A5E" stroke-width="2"/><text x="565" y="330" font-size="11" font-weight="700" fill="#F09A5E" text-anchor="middle">UPS</text></g>
+<g filter="url(#sh)"><rect x="70" y="880" width="345" height="88" rx="14" fill="#F7F6F2"/></g>
+<text x="92" y="922" font-size="32" font-weight="700" fill="#C8561A">≤ 7 /s</text>
+<text x="92" y="952" font-size="16" fill="#4A5568">fastest UPS change from real GPU load</text>
+<g filter="url(#sh)"><rect x="435" y="880" width="345" height="88" rx="14" fill="#F7F6F2"/></g>
+<text x="457" y="922" font-size="32" font-weight="700" fill="#C8561A">&lt; 1 s</text>
+<text x="457" y="952" font-size="16" fill="#4A5568">UPS drops to zero at the voltage dip</text>
+<g filter="url(#sh)"><rect x="800" y="880" width="345" height="88" rx="14" fill="#F7F6F2"/></g>
+<text x="822" y="922" font-size="32" font-weight="700" fill="#C8561A">64.2–64.8×</text>
+<text x="822" y="952" font-size="16" fill="#4A5568">UPS ÷ load in all 7 runs: linear</text>
+<g filter="url(#sh)"><rect x="1165" y="880" width="345" height="88" rx="14" fill="#F7F6F2"/></g>
+<text x="1187" y="922" font-size="32" font-weight="700" fill="#C8561A">7 runs</text>
+<text x="1187" y="952" font-size="16" fill="#4A5568">run automatically with Python</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTpmNjY1MjMwOS1mYTJlLTQyNzgtOGMyNy0wMjMwMGE4NGNmMmYAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaByKqmj/iadDPEMWDYBpedcAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDpmOWQ1NDViNS0yZGMwLTRkMDktYWZmNC1mN2FmOTY3NjQ1NDZscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoIHMECnZ6VX6J1ldHflUtAQAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggA1ohDYyyNzJJPg7tMN+MeoOhLA1NcHV0A4AgQtwO8n6kZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaLgenBTNnfJ6r0mgoGCklugAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIBEDVAfz6XysdC+ptM3Vj8YlpuFYKVgPrJ6j5Nkprn+JZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GTlPZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmY2NjUyMzA5LWZhMmUtNDI3OC04YzI3LTAyMzAwYTg0Y2YyZi9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmMzYWIyYTM5LWJiOTYtNDJiNy1iOTNkLWY2YWZlYjMxM2I0MHJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCADWiENjLI3Mkk+Du0w34x6g6EsDU1wdXQDgCBC3A7yfqJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggLuzVKYHQeM+uIiQ+bcmFLjO4gewz2m4e7Os5zToW+eeiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggRGfG/PMElb4KqpW4MTMcb0a0Go1IhQPQbGDDY7opI3h0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQD55YhnL4P32MmQraTziIA0TdXbBgCzdFCzsTAYnyYeFzldT85qdNjoYtNEbm2iZdyhMtTfWEDMZabfY7s9dapM=</c2pa:manifest></metadata></svg>

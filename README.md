@@ -13,6 +13,8 @@ _Demo video: see `media/` (coming soon)._
 
 Only the load signal inside the IT load blocks was changed: the square wave was replaced by an X-Y table driven by real GPU data (details in [MODEL_CHANGES.md](MODEL_CHANGES.md)).
 
+**Full report:** [REPORT.md](REPORT.md)
+
 ### Why
 Data-center EMT models are usually tested with a synthetic load (a square wave). AI/GPU loads are often described as fast and spiky. How does a *real* GPU cluster load compare, and what does the grid connection (PCC) and the UPS actually see?
 
@@ -35,17 +37,24 @@ real GPU data → timeline → critical windows → load tables → PSCAD (autom
 ### Results
 ![comparison](media/comparison.png)
 
-| Window | Load change in window | UPS power final | Fastest UPS change (per s) |
-|---|---|---|---|
-| critical1 | 33% | 50.5 | [ ] |
-| critical2 | 15% | 39.8 | [ ] |
-| … | | | |
-| square-wave test load | — | — | [ ] |
+| Window | Load range (pu) | Load change | UPS power at 20 s | PCC power at 20 s | Fastest UPS change after the dip (per s) |
+|---|---|---|---|---|---|
+| Critical 1 | 0.59 – 0.78 | 33% | 50.5 | 66.8 | 7.0 |
+| Critical 2 | 0.62 – 0.72 | 15% | 39.8 | 56.2 | 5.8 |
+| Critical 3 | 0.67 – 0.80 | 19% | 51.5 | 67.8 | 7.0 |
+| Critical 4 | 0.65 – 0.70 | 8% | 43.6 | 59.9 | 5.3 |
+| Critical 5 | 0.64 – 0.68 | 6% | 42.0 | 58.3 | 6.8 |
+| Steady 1 | 0.73 – 0.74 | 1% | 47.6 | 63.9 | 6.4 |
+| Steady 2 | 0.67 – 0.69 | 3% | 44.5 | 60.8 | 6.0 |
+
+Power is in the model's own units; compare the runs relative to each other.
 
 **Key findings**
-- Real GPU load changed [1–33]% over several minutes, in steps (jobs starting together), not fast oscillation.
-- The square-wave test load jumps every 2 s: a worst-case stress test, [X]× faster than anything in the real data.
-- During the model's voltage dip the UPS goes to battery and the IT load disappears from the grid's view; it is handed back gradually.
+- **The UPS follows the real load linearly:** UPS power ÷ load (pu) = 64.2–64.8 in every run (≈ 64.5).
+- **Cooling and lighting do not follow the GPU load:** PCC − UPS ≈ 16.3 in every run.
+- **Real GPU load changes slowly:** even in the most "critical" window (33% change), the UPS power changes by at most about 7 units per second.
+- **The grid event is the real stress:** during the voltage dip (5.26 s), the UPS switches to battery and its power drops from about 45 to 0 in a fraction of a second; the load is on battery for 3 s and is handed back to the grid over about 1.5 s.
+- The cluster studied was fairly calm (3.9–5.3 kW over 2 hours), so all windows sit in a narrow band (0.59–0.80 pu).
 
 ### Limitations
 - 30× time compression makes real ramps look 30× steeper in the simulation.
