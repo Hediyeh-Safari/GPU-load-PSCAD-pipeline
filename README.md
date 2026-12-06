@@ -46,14 +46,18 @@ real GPU data → timeline → critical windows → load tables → PSCAD (autom
 | Critical 5 | 0.64 – 0.68 | 6% | 42.0 | 58.3 | 6.8 |
 | Steady 1 | 0.73 – 0.74 | 1% | 47.6 | 63.9 | 6.4 |
 | Steady 2 | 0.67 – 0.69 | 3% | 44.5 | 60.8 | 6.0 |
+| **Square wave (original test load)** | 0.5 Hz on/off | – | 20.3 † | 36.7 † | **513** |
 
-Power is in the model's own units; compare the runs relative to each other.
+Power is in the model's own units; compare the runs relative to each other. † instantaneous value at 20 s; the square wave is still switching.
+
+![square vs real](media/square_vs_real.png)
 
 **Key findings**
 - **The UPS follows the real load linearly:** UPS power ÷ load (pu) = 64.2–64.8 in every run (≈ 64.5).
 - **Cooling and lighting do not follow the GPU load:** PCC − UPS ≈ 16.3 in every run.
 - **Real GPU load changes slowly:** even in the most "critical" window (33% change), the UPS power changes by at most about 7 units per second.
-- **The grid event is the real stress:** during the voltage dip (5.26 s), the UPS switches to battery and its power drops from about 45 to 0 in a fraction of a second; the load is on battery for 3 s and is handed back to the grid over about 1.5 s.
+- **The square-wave test load is a far harsher case:** it makes the UPS power change about 73–97× faster (513 vs 5.3–7.0 per second) than any real GPU window.
+- **With real GPU load, the grid event is the fast event:** during the voltage dip (5.26 s), the UPS switches to battery and its power drops from its load level (about 38–47) to 0 in a fraction of a second; the load is on battery for 3 s and is handed back to the grid over about 1.5 s.
 - The cluster studied was fairly calm (3.9–5.3 kW over 2 hours), so all windows sit in a narrow band (0.59–0.80 pu).
 
 ### Limitations

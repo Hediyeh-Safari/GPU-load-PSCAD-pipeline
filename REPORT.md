@@ -9,8 +9,8 @@ and how does that compare with the square-wave test?
 ![single-line diagram](media/single_line_diagram.png)
 
 - PSCAD/EMTDC 5.0 (Educational), time step 10 µs, plot step 250 µs, run length 20 s.
-- 25 kV grid → 25 kV / 480 V transformer → 480 V bus feeding:
-  - a double-conversion UPS (rectifier, 800 V DC link with battery DC-DC, inverter) → per-phase PSU (PFC → 800 V DC → buck → 48 V) → computing load,
+- 35 kV grid equivalent → 35 kV / 480 V transformer (Yg/Δ) → 480 V bus feeding:
+  - a double-conversion UPS with static bypass (rectifier, 800 V DC link with battery DC-DC, inverter; breakers BRKR, BRKI, BRKBP set by the VRT / UPS control) → per-phase PSU (PFC → 800 V DC → buck → 48 V) → computing load,
   - cooling (VFD + induction motor + mechanical load),
   - static load (lighting, P + jQ).
 - A voltage dip in the grid profile switches the UPS to battery at 5.26 s; it returns to the grid at 8.26 s.
@@ -56,8 +56,26 @@ Power is in the model's own units (P channels of the PSCAD model); runs are comp
 5. **The cluster was calm:** all windows lie between 0.59 and 0.80 pu, which is why the runs look alike.
 
 ## 6. Square-wave baseline (original test load)
-The original 0.5 Hz square-wave load was run with the same settings (20 s, same voltage dip) using
-`scripts/run_square_baseline.py`. Comparison numbers: [to be added].
+The original 0.5 Hz square-wave load was run with the same settings (20 s, same voltage dip, battery 5.26–8.26 s)
+using `scripts/run_square_baseline.py`.
+
+![square vs real](media/square_vs_real.png)
+
+| Load | Fastest UPS change after the dip (per s) | Fastest PCC change after the dip (per s) | UPS max | UPS mean (0–20 s) |
+|---|---|---|---|---|
+| Square wave (original test load) | **513** | 610 | 48.71 | 27.93 |
+| Real GPU load, 7 windows | **5.3 – 7.0** | 103.4 – 104.9 * | 50.67 – 59.38 | – |
+
+\* For the real-load runs the PCC value is the same in every run (103–105) and comes from the model's switching ripple,
+not from the load; the UPS channel is the clean comparison.
+
+**Findings**
+- The square-wave test load makes the UPS power change **about 73–97× faster** (513 vs 5.3–7.0 per second) than
+  any of the 7 real GPU windows.
+- The square wave is therefore a strong worst-case stress test; the measured GPU load in this data set moved in slow
+  steps over seconds of simulation (minutes of real time).
+- Both are run through the same voltage dip; the dip itself (UPS to zero in under a second) remains the fastest event
+  in the real-load runs.
 
 ## 7. Limitations
 - 30× time compression: a real ramp looks 30× steeper in the simulation.
