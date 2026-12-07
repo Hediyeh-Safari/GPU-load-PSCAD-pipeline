@@ -14,7 +14,7 @@ _Demo video: see `media/` (coming soon)._
 Only the load signal inside the IT load blocks was changed: the square wave was replaced by an X-Y table driven by real GPU data (details in [MODEL_CHANGES.md](MODEL_CHANGES.md)).
 
 **Full report:** [REPORT.md](REPORT.md)
-
+More Ref: https://arxiv.org/abs/2604.06624
 ### Why
 Data-center EMT models are usually tested with a synthetic load (a square wave). AI/GPU loads are often described as fast and spiky. How does a *real* GPU cluster load compare, and what does the grid connection (PCC) and the UPS actually see?
 
